@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zen TopUp Store</title>
+  <meta name="description" content="Zen TopUp Store - Premium gaming top-up for MLBB, BGMI, CODM, Roblox, HOK, Genshin, COC and more." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #050816 0%, #07132c 100%);
+      color: white;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      background: rgba(13, 18, 45, 0.95);
+      border: 1px solid rgba(0, 204, 255, 0.15);
+      border-radius: 24px;
+      margin-top: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #39d4ff, #4f46ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(79,70,255,0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #a9b4d0;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+    }
+
+    .hero {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .hero-left, .hero-right, .section-card {
+      background: rgba(10, 16, 42, 0.92);
+      border: 1px solid rgba(0, 204, 255, 0.12);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(0, 204, 255, 0.12);
+      border: 1px solid rgba(0, 204, 255, 0.28);
+      color: #6fe8ff;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .hero-left h2 {
+      font-size: 54px;
+      line-height: 1.03;
+      margin-bottom: 16px;
+    }
+
+    .hero-left p {
+      font-size: 18px;
+      color: #aeb7d2;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 15px 22px;
+      border-radius: 18px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #34d8ff;
+      color: #00111f;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 18px;
+      font-size: 16px;
+      color: #dce6ff;
+    }
+
+    .hero-right h3,
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-box {
+      padding: 14px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: bold;
+      color: #dce6ff;
+    }
+
+    .support-box {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .support-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .support-links a {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: bold;
+    }
+
+    .support-links a.whatsapp {
+      background: #22d3ee;
+      color: #00111f;
+    }
+
+    .browse-section {
+      margin-top: 18px;
+    }
+
+    .search-bar {
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .game-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52,216,255,0.45);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    .game-card.active {
+      border-color: #34d8ff;
+      box-shadow: 0 0 0 2px rgba(52,216,255,0.15);
+    }
+
+    .game-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .game-card h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .game-card p {
+      font-size: 12px;
+      color: #9faed1;
+    }
+
+    .packages-section {
+      margin-top: 18px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .package-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52,216,255,0.45);
+    }
+
+    .package-card h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .package-card p {
+      color: #9db0d8;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .price small {
+      font-size: 16px;
+      color: #9fb5d7;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #0c1330, #081022);
+      border-radius: 30px;
+      border: 1px solid rgba(0, 204, 255, 0.16);
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #c9d5f3;
+    }
+
+    .modal h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .amount-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 26px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .amount-box .amount {
+      font-size: 62px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .upi-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .upi-row .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .qr-box {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: white;
+      padding: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .form-grid input,
+    .full-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .helper-text {
+      margin-top: 14px;
+      color: #aab6d3;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 18px;
+      border: none;
+      background: #28e45f;
+      color: #00210a;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .faq-section {
+      margin-top: 18px;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .faq-item h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .faq-item p {
+      color: #aeb7d2;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #90a1c9;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-left h2 {
+        font-size: 44px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+      }
+
+      .hero-left h2 {
+        font-size: 32px;
+      }
+
+      .feature-grid,
+      .form-grid,
+      .packages-grid,
+      .games-grid,
+      .pay-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .brand-text h1 {
+        font-size: 18px;
+      }
+
+      .logo-box {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+      }
+
+      .amount-box .amount {
+        font-size: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="navbar">
+      <div class="brand">
+        <div class="logo-box">Z</div>
+        <div class="brand-text">
+          <h1>Zen<br>TopUp Store</h1>
+          <p>Fast, Trusted & Premium Gaming Recharge</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#support">Customer Care</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://instagram.com/official_zen_store" target="_blank">Instagram</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <div class="pill">Global</div>
+        <h2>Top-Up Diamonds, UC, CP, Robux & More</h2>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Shop Games</button>
+          <a href="https://wa.me/916003028648" target="_blank">
+            <button class="btn btn-secondary">Chat Support</button>
+          </a>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-box">Trusted Checkout</div>
+          <div class="feature-box">Fast Support</div>
+          <div class="feature-box">Best Rates</div>
+          <div class="feature-box">Mobile Friendly</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <h3>Payment Methods</h3>
+        <div class="pay-grid">
+          <div class="pay-box">Paytm</div>
+          <div class="pay-box">GPay</div>
+          <div class="pay-box">PhonePe</div>
+          <div class="pay-box">FamPay</div>
+        </div>
+
+        <div class="support-box" id="support">
+          <h3 style="font-size:22px;">Support Channels</h3>
+          <div class="support-links">
+            <a class="whatsapp" href="https://wa.me/916003028648" target="_blank">WhatsApp</a>
+            <a href="https://instagram.com/official_zen_store" target="_blank">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="browse-section section-card" id="games">
+      <h3 class="section-title">Browse Games</h3>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search games..." onkeyup="filterGames()" />
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <div class="game-card active" data-name="mlbb" onclick="selectGame('MLBB')">
+          <div class="game-icon">🎮</div>
+          <h4>MLBB</h4>
+          <p>Mobile Legends</p>
+        </div>
+
+        <div class="game-card" data-name="bgmi" onclick="selectGame('BGMI')">
+          <div class="game-icon">🔫</div>
+          <h4>BGMI</h4>
+          <p>Battlegrounds</p>
+        </div>
+
+        <div class="game-card" data-name="codm" onclick="selectGame('CODM')">
+          <div class="game-icon">⚡</div>
+          <h4>CODM</h4>
+          <p>Call of Duty Mobile</p>
+        </div>
+
+        <div class="game-card" data-name="roblox" onclick="selectGame('Roblox')">
+          <div class="game-icon">🧱</div>
+          <h4>Roblox</h4>
+          <p>Robux</p>
+        </div>
+
+        <div class="game-card" data-name="hok" onclick="selectGame('HOK')">
+          <div class="game-icon">🕹️</div>
+          <h4>HOK</h4>
+          <p>Honor of Kings</p>
+        </div>
+
+        <div class="game-card" data-name="genshin" onclick="selectGame('Genshin')">
+          <div class="game-icon">🌙</div>
+          <h4>Genshin</h4>
+          <p>Genesis Crystals</p>
+        </div>
+
+        <div class="game-card" data-name="coc" onclick="selectGame('COC')">
+          <div class="game-icon">🏰</div>
+          <h4>COC</h4>
+          <p>Clash of Clans</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="packages-section section-card">
+      <h3 class="section-title" id="packageTitle">MLBB Packages</h3>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+
+    <div class="faq-section section-card" id="faq">
+      <h3 class="section-title">FAQ</h3>
+
+      <div class="faq-item">
+        <h4>How do I order?</h4>
+        <p>Select your game package, pay using QR or UPI app, then enter your payment UTR and player details to confirm.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How fast is delivery?</h4>
+        <p>Most orders are processed quickly after payment confirmation. For any issue, contact customer care on WhatsApp or Instagram.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Is this safe?</h4>
+        <p>Yes, this is a manual top-up style store with direct customer support and payment verification.</p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Zen TopUp Store — Global Top-Up Store
+    </footer>
+  </div>
+
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Order Package</h2>
+
+      <div class="amount-box">
+        <div style="color:#aab6d3;font-size:15px;">Amount</div>
+        <div class="amount" id="modalAmount">₹79</div>
+
+        <div style="color:#aab6d3;font-size:15px;">Pay To</div>
+        <div style="font-size:18px;font-weight:bold;margin-top:6px;">Mehek Rao</div>
+
+        <div style="color:#aab6d3;font-size:15px;margin-top:16px;">UPI ID</div>
+        <div style="font-size:18px;font-weight:bold;margin-top:6px;">zen941@ptyes</div>
+      </div>
+
+      <div class="upi-row">
+        <button class="btn btn-primary" onclick="payViaUPI()">Pay via UPI App</button>
+        <button class="btn btn-secondary" onclick="copyUPI()">Copy UPI</button>
+        <button class="btn btn-secondary" onclick="copyAmount()">Copy Amount</button>
+      </div>
+
+      <div class="qr-box">
+        <img src="qr-paytm-zen.jpg" alt="Zen Pay QR">
+      </div>
+
+      <div class="form-grid">
+        <input type="text" id="customerName" placeholder="Your Name">
+        <input type="text" id="playerId" placeholder="Player ID / UID">
+      </div>
+
+      <div style="margin-top:12px;">
+        <input class="full-input" type="text" id="utrNumber" placeholder="12-digit Payment Ref / UTR">
+      </div>
+
+      <div class="helper-text">
+        After payment, enter the 12-digit payment reference / UTR number to confirm your payment faster.
+        <br><br>
+        After payment, send screenshot and order details to customer care.
+      </div>
+
+      <button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+    </div>
+  </div>
+
+  <script>
+    const packages = {
+      "MLBB": [
+        { name: "56 Diamonds", price: 79 },
+        { name: "112 Diamonds", price: 149 },
+        { name: "172 Diamonds", price: 229 },
+        { name: "257 Diamonds", price: 339 },
+        { name: "344 Diamonds", price: 449 },
+        { name: "514 Diamonds", price: 669 },
+        { name: "706 Diamonds", price: 899 },
+        { name: "Twilight Pass", price: 699 }
+      ],
+      "BGMI": [
+        { name: "60 UC", price: 79 },
+        { name: "325 UC", price: 399 },
+        { name: "660 UC", price: 799 },
+        { name: "1800 UC", price: 1999 }
+      ],
+      "CODM": [
+        { name: "80 CP", price: 89 },
+        { name: "420 CP", price: 399 },
+        { name: "880 CP", price: 799 },
+        { name: "2400 CP", price: 1899 }
+      ],
+      "Roblox": [
+        { name: "80 Robux", price: 89 },
+        { name: "400 Robux", price: 349 },
+        { name: "800 Robux", price: 699 },
+        { name: "1700 Robux", price: 1399 }
+      ],
+      "HOK": [
+        { name: "80 Tokens", price: 79 },
+        { name: "240 Tokens", price: 219 },
+        { name: "400 Tokens", price: 359 },
+        { name: "800 Tokens", price: 699 }
+      ],
+      "Genshin": [
+        { name: "60 Crystals", price: 89 },
+        { name: "300+30 Crystals", price: 439 },
+        { name: "980+110 Crystals", price: 1299 },
+        { name: "Welkin Moon", price: 449 }
+      ],
+      "COC": [
+        { name: "80 Gems", price: 89 },
+        { name: "500 Gems", price: 389 },
+        { name: "1200 Gems", price: 749 },
+        { name: "2500 Gems", price: 1499 }
+      ]
+    };
+
+    let selectedGame = "MLBB";
+    let selectedPackage = null;
+
+    function renderPackages(game) {
+      const grid = document.getElementById("packagesGrid");
+      const title = document.getElementById("packageTitle");
+      title.textContent = game + " Packages";
+      grid.innerHTML = "";
+
+      packages[game].forEach(pkg => {
+        const card = document.createElement("div");
+        card.className = "package-card";
+        card.innerHTML = `
+          <h4>${pkg.name}</h4>
+          <p>Fast manual top-up with support</p>
+          <div class="price">₹${pkg.price} <small>INR</small></div>
+        `;
+        card.onclick = () => openModal(game, pkg.name, pkg.price);
+        grid.appendChild(card);
+      });
+    }
+
+    function selectGame(game) {
+      selectedGame = game;
+      document.querySelectorAll(".game-card").forEach(card => card.classList.remove("active"));
+      event.currentTarget.classList.add("active");
+      renderPackages(game);
+    }
+
+    function filterGames() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const games = document.querySelectorAll(".game-card");
+
+      games.forEach(game => {
+        const name = game.getAttribute("data-name");
+        game.style.display = name.includes(input) ? "block" : "none";
+      });
+    }
+
+    fu
